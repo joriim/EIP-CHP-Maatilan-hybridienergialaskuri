@@ -61,7 +61,11 @@ Esimerkkiprofiilit ovat synteettisiä. Ne eivät ole mitattuja tiloja eikä niid
 3. Liitä **Oma kulutusdata** -välilehdelle sähkö sarakkeeseen **E** ja lämpö sarakkeeseen **F**, alkaen riviltä **2**. Käytä **Liitä määräten → Arvot**.
 4. Valitse Ohjauspaneelin **D4 = Oma data**.
 5. Tarkista molempien sarjojen kattavuus ja tarkistustaulukon ilmoitukset. Kummassakin sarjassa tarvitaan 8 760 numeerista tuntiarvoa.
-6. Valinnainen: liitä saman vuoden ulkolämpötila (°C) sarakkeeseen **G**. Lämpöpumpun COP ja pakkasraja käyttävät sitä; puuttuvat tunnit otetaan esimerkkivuodesta. Rakennushaun (https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html) vienti `oma_kulutusdata_<vuosi>.csv` liitetään sarakkeisiin A–G sellaisenaan ja sen hintasarake H Hintahistoria-välilehden vuoden sarakkeeseen.
+6. Suositus: liitä saman vuoden sää, jotta lämpöpumppu, aurinkosähkö ja kulutus lasketaan samalla säävuodella:
+   - ulkolämpötila (°C) sarakkeeseen **G**: lämpöpumpun COP ja pakkasraja käyttävät sitä (Tuntitase BR)
+   - aurinkosähkön ominaistuotto (**kWh/kWp tunnissa**) sarakkeeseen **H**: aurinkosähkön tuotto = H × aurinkosähkön teho (Tuntitase M). Lähteeksi käy esimerkiksi PVGIS-tuntisarja tai oman voimalan tuntituotto jaettuna voimalan nimellisteholla (kWp). Tunnin arvo on enintään noin 1 kWh/kWp; vuosisumma (J21) on Suomessa tyypillisesti 800–1 000 kWh/kWp suuntauksesta riippuen.
+
+   Puuttuvat tunnit otetaan esimerkkivuodesta. Tarkistustaulukon **K22** kertoo, ovatko ulkolämpötila ja aurinko samalta vuodelta kuin kulutus. Rakennushaun (https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html) vienti `oma_kulutusdata_<vuosi>.csv` liitetään sarakkeisiin A–G sellaisenaan ja sen hintasarake H Hintahistoria-välilehden vuoden sarakkeeseen, **ei** Oma kulutusdata -välilehden sarakkeeseen H. Rakennushaun vienti ei sisällä aurinkosähkön tuottoa.
 
 Kulutussarjojen yksikkö on **kWh tunnissa**, eli jokaisen rivin tulee sisältää kyseisen tunnin energia. Todellinen nolla ja puuttuva havainto ovat eri asioita: älä täydennä tuntematonta kulutusta nollaksi ilman perustetta.
 

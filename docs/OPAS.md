@@ -44,6 +44,8 @@ Jos käytössä on vain vuosikulutus, valitse Ohjauspaneelin D4-solusta lähin e
 
 Jos käytössä on oma tuntidata, liitä sähkönkulutus välilehden **Oma kulutusdata** sarakkeeseen E ja lämmöntarve sarakkeeseen F riviltä 2 alkaen. Käytä **Liitä määräten → Arvot** ja valitse D4 = **Oma data**. Molemmat sarjat ovat tuntienergioita yksikössä kWh. Jos lähtötietona on polttoaineen määrä, muunna se ensin polttoaine-energiaksi ja edelleen hyötysuhteella toimitetuksi lämmöksi. Pelkkää polttoaineen massaa tai tilavuutta ei voi syöttää lämmöntarpeena.
 
+Liitä samalta vuodelta myös sää: ulkolämpötila (°C) sarakkeeseen **G** ja aurinkosähkön ominaistuotto (kWh/kWp tunnissa, esim. PVGIS-tuntisarja tai oman voimalan tuotto jaettuna sen kWp:llä) sarakkeeseen **H**. Silloin lämpöpumpun COP, aurinkosähkö ja kulutus lasketaan samalla säävuodella. Ilman niitä sää ja aurinko tulevat esimerkkivuodesta, jolloin esimerkiksi kylmän kulutusvuoden lämmöntarve ja leudon esimerkkivuoden COP eivät vastaa toisiaan. Tarkistustaulukon solu K22 kertoo säävuoden tilan.
+
 Kaikissa sarjoissa on oltava **8 760 tuntia samassa kiinteässä EET-ajassa (UTC+2)**. Aikajärjestys alkaa 1.1. klo 00–01 ja päättyy 31.12. klo 23–24. Kesäaikasiirtymää ei käytetä ja karkausvuoden 29.2. poistetaan. Muunna paikalliseen kellonaikaan tallennettu data ennen liittämistä, jotta kesäajan puuttuva ja toistuva tunti eivät siirrä sarjoja. Varttien kulutusenergiat summataan tunneiksi; varttihinnat keskiarvoistetaan. Tarkista puuttuvat havainnot ja erottele todellinen nollakulutus puuttuvasta tiedosta.
 
 ### Sähkön ja lämmön hinnat

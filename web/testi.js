@@ -55,12 +55,16 @@ if (require.main === module) {
   const ref = JSON.parse(fs.readFileSync(path.join(__dirname, 'vertailu_excel.json'), 'utf8'));
   const pr = csv('esimerkkiprofiilit.csv');
   const ownData = { el: pr.sikala_sahko_kwh, heat: pr.sikala_lampo_kwh, temp: pr.ulkolampotila_C.map(x => x + 5) };
+  // Same weather year: own PV yield (Oma kulutusdata H), shifted one day and ×0.9, January missing -> reference year.
+  const pvOwn = pr.pv_kwh_per_kwp.map((_, t) => (t < 744 ? NaN : pr.pv_kwh_per_kwp[(t + 8760 - 24) % 8760] * 0.9));
+  const ownSama = { ...ownData, pv: pvOwn };
   const defs = {
     oletus: [{}, null, null], reservi_12kk: [{ reservi: 'Kyllä' }, null, null],
     orc_broileri_1300MWh: [{ tuotanto: 'Broilerikasvattamo', skaalaLampo: 1300000, chpOn: 1 }, null, null],
     orc_paluu45_k70_300: [{ tuotanto: 'Broilerikasvattamo', skaalaLampo: 1300000, chpOn: 1, orcPaluu: 45, orcLampo: 300, orcMinimi: 200 }, null, null],
     lampo_ja_varaaja: [{ lpOn: 1, ekOn: 1, varOn: 1, ekVerkko: 'Kyllä', hinnoittelu: 'Pörssihinta' }, null, synth],
     oma_data_oma_lampotila: [{ tuotanto: 'Oma data', lpOn: 1, lp: 30 }, ownData, null],
+    oma_data_sama_saavuosi: [{ tuotanto: 'Oma data', lpOn: 1, lp: 30 }, ownSama, null],
     orc_taysteho_varaaja: [{ tuotanto: 'Broilerikasvattamo', skaalaLampo: 1300000, chpOn: 1, varOn: 1, orcTays: 'Kyllä' }, null, null],
     orc_taysteho_lp_kesa: [{ chpOn: 1, varOn: 1, varaaja: 10, lpOn: 1, lp: 20, ekOn: 1, orcTays: 'Kyllä', orcTaysTeho: 480, orcKk6: 1, orcKk7: 1,
       hinnoittelu: 'Pörssihinta' }, null, synth],

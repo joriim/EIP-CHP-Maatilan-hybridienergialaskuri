@@ -62,9 +62,11 @@
     const se = el.reduce((a, b) => a + b, 0), sh = heat.reduce((a, b) => a + b, 0);
     const ke = p.skaalaSahko > 0 && se > 0 ? p.skaalaSahko / se : 1;
     const kh = p.skaalaLampo > 0 && sh > 0 ? p.skaalaLampo / sh : 1;
-    // Own outdoor temperature (e.g. Rakennushaku export) replaces the reference year hour by hour.
-    const temp = Float64Array.from(data.temp, (x, i) => (p.tuotanto === 'Oma data' && own && own.temp && Number.isFinite(own.temp[i]) ? own.temp[i] : x));
-    return { el: Float64Array.from(el, x => Math.max(0, x) * ke), heat: Float64Array.from(heat, x => Math.max(0, x) * kh), temp };
+    // Same weather year as the own consumption: own outdoor temperature (Oma kulutusdata G, e.g. Rakennushaku export)
+    // and own PV yield kWh/kWp (Oma kulutusdata H) replace the reference year hour by hour; missing hours stay reference.
+    const mine = (key, ref, f) => Float64Array.from(ref, (x, i) => (p.tuotanto === 'Oma data' && own && own[key] && Number.isFinite(own[key][i]) ? f(own[key][i]) : x));
+    const temp = mine('temp', data.temp, x => x), pv = mine('pv', data.pv, x => Math.max(0, x));
+    return { el: Float64Array.from(el, x => Math.max(0, x) * ke), heat: Float64Array.from(heat, x => Math.max(0, x) * kh), temp, pv };
   }
 
   function fuelPrice(p) { return p.lammitys === 'Hakekattila' ? p.hake : p.biokaasu; } // €/MWh
@@ -118,7 +120,7 @@
     o.buyP = buyP; o.sellP = sellP;
     let soc = 0, tsoc = 0; const Et = TANK * 46.5;
     for (let t = 0; t < n; t++) {
-      const pv = PV * data.pv[t], L = l.el[t], Q = l.heat[t], T = l.temp[t];
+      const pv = PV * l.pv[t], L = l.el[t], Q = l.heat[t], T = l.temp[t];
       const d = Math.min(pv, L), surplus = pv - d, sp = spot ? spot[t] / 1000 : NaN;
       let dis = rFirst ? 0 : Math.min(L - d, P, soc);
       if (arbi && rank[t] <= 24 - p.kalliit) dis = 0;

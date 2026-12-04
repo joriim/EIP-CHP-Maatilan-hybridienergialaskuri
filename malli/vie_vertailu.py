@@ -32,6 +32,11 @@ def main():
         own[('Oma kulutusdata', 'E%d' % (i + 2))] = float(prof.sikala_sahko_kwh.values[i])
         own[('Oma kulutusdata', 'F%d' % (i + 2))] = float(prof.sikala_lampo_kwh.values[i])
         own[('Oma kulutusdata', 'G%d' % (i + 2))] = float(t5[i])
+    # Same weather year (0.14.0): own PV yield in Oma kulutusdata H (January empty -> reference year).
+    sama = dict(own)
+    pvo = np.roll(prof.pv_kwh_per_kwp.values, 24) * .9
+    for i in range(744, 8760):
+        sama[('Oma kulutusdata', 'H%d' % (i + 2))] = float(pvo[i])
     cases = [
         ('oletus', {}, None),
         ('orc_broileri_1300MWh', {(P, 'D4'): 'Broilerikasvattamo', (P, 'L7'): 1300000, (P, 'C15'): 1}, None),
@@ -40,6 +45,7 @@ def main():
         ('reservi_12kk', {('Reservimarkkina', 'C6'): 'Kyllä'}, None),
         ('lampo_ja_varaaja', {(P, 'C10'): 1, (P, 'C11'): 1, (P, 'C12'): 1, (P, 'K53'): 'Kyllä', (P, 'K22'): 'Pörssihinta'}, synth),
         ('oma_data_oma_lampotila', own, None),
+        ('oma_data_sama_saavuosi', sama, None),
         ('orc_taysteho_varaaja', {(P, 'D4'): 'Broilerikasvattamo', (P, 'L7'): 1300000, (P, 'C15'): 1, (P, 'C12'): 1,
                                   (P, 'K80'): 'Kyllä'}, None),
         ('orc_taysteho_lp_kesa', {(P, 'C15'): 1, (P, 'C12'): 1, (P, 'D12'): 10, (P, 'C10'): 1, (P, 'D10'): 20, (P, 'C11'): 1,

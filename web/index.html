@@ -387,9 +387,11 @@ dialog.big .big-body .ctl button, dialog.big .big-body .ctl select { color: var(
     const se = el.reduce((a, b) => a + b, 0), sh = heat.reduce((a, b) => a + b, 0);
     const ke = p.skaalaSahko > 0 && se > 0 ? p.skaalaSahko / se : 1;
     const kh = p.skaalaLampo > 0 && sh > 0 ? p.skaalaLampo / sh : 1;
-    // Own outdoor temperature (e.g. Rakennushaku export) replaces the reference year hour by hour.
-    const temp = Float64Array.from(data.temp, (x, i) => (p.tuotanto === 'Oma data' && own && own.temp && Number.isFinite(own.temp[i]) ? own.temp[i] : x));
-    return { el: Float64Array.from(el, x => Math.max(0, x) * ke), heat: Float64Array.from(heat, x => Math.max(0, x) * kh), temp };
+    // Same weather year as the own consumption: own outdoor temperature (Oma kulutusdata G, e.g. Rakennushaku export)
+    // and own PV yield kWh/kWp (Oma kulutusdata H) replace the reference year hour by hour; missing hours stay reference.
+    const mine = (key, ref, f) => Float64Array.from(ref, (x, i) => (p.tuotanto === 'Oma data' && own && own[key] && Number.isFinite(own[key][i]) ? f(own[key][i]) : x));
+    const temp = mine('temp', data.temp, x => x), pv = mine('pv', data.pv, x => Math.max(0, x));
+    return { el: Float64Array.from(el, x => Math.max(0, x) * ke), heat: Float64Array.from(heat, x => Math.max(0, x) * kh), temp, pv };
   }
 
   function fuelPrice(p) { return p.lammitys === 'Hakekattila' ? p.hake : p.biokaasu; } // €/MWh
@@ -443,7 +445,7 @@ dialog.big .big-body .ctl button, dialog.big .big-body .ctl select { color: var(
     o.buyP = buyP; o.sellP = sellP;
     let soc = 0, tsoc = 0; const Et = TANK * 46.5;
     for (let t = 0; t < n; t++) {
-      const pv = PV * data.pv[t], L = l.el[t], Q = l.heat[t], T = l.temp[t];
+      const pv = PV * l.pv[t], L = l.el[t], Q = l.heat[t], T = l.temp[t];
       const d = Math.min(pv, L), surplus = pv - d, sp = spot ? spot[t] / 1000 : NaN;
       let dis = rFirst ? 0 : Math.min(L - d, P, soc);
       if (arbi && rank[t] <= 24 - p.kalliit) dis = 0;
@@ -991,7 +993,7 @@ dialog.big .big-body .ctl button, dialog.big .big-body .ctl select { color: var(
         html += row(['korko', 'Laskentakorko (nettonykyarvo, NPV)', '%', 'C27', N(0.5, 0)]);
       }
       fields.forEach(f => { html += row(f); });
-      if (extra === 'ownFiles') html += `<div class="rh-open"><button type="button" id="rhOpen">Hae tila Rakennushaulla</button><span class="hint">Rakennukset kartalta, kulutus, säätiedot ja pörssihinnat suoraan laskuriin. <a href="https://github.com/joriim/EIP-CHP-Maatilan-hybridienergialaskuri/blob/main/docs/OMAT_RAKENNUSTIEDOT.md" target="_blank" rel="noopener">Ohje omien tietojen antamiseen</a>.</span></div><ul class="rh-sum hint" id="rhSum" hidden></ul><div class="file"><label for="fOwn">Oma kulutusdata tai Rakennushaun vienti (CSV, 8 760 h)</label><input type="file" id="fOwn" accept=".csv,.txt"><p class="hint" id="ownInfo">Esimerkkiprofiilit ovat synteettisiä. Rakennushaun tiedosto oma_kulutusdata_&lt;vuosi&gt;.csv tuo sähkön, lämmön, ulkolämpötilan ja hinnat kerralla.</p></div>`;
+      if (extra === 'ownFiles') html += `<div class="rh-open"><button type="button" id="rhOpen">Hae tila Rakennushaulla</button><span class="hint">Rakennukset kartalta, kulutus, säätiedot ja pörssihinnat suoraan laskuriin. <a href="https://github.com/joriim/EIP-CHP-Maatilan-hybridienergialaskuri/blob/main/docs/OMAT_RAKENNUSTIEDOT.md" target="_blank" rel="noopener">Ohje omien tietojen antamiseen</a>.</span></div><ul class="rh-sum hint" id="rhSum" hidden></ul><div class="file"><label for="fOwn">Oma kulutusdata tai Rakennushaun vienti (CSV, 8 760 h)</label><input type="file" id="fOwn" accept=".csv,.txt"><p class="hint" id="ownInfo">Esimerkkiprofiilit ovat synteettisiä. Rakennushaun tiedosto oma_kulutusdata_&lt;vuosi&gt;.csv tuo sähkön, lämmön, ulkolämpötilan ja hinnat kerralla. Saman vuoden aurinkosähkön tuoton voi lisätä sarakkeena <i>Aurinkosähkö (kWh/kWp)</i>, jolloin lämpöpumppu, aurinkosähkö ja kulutus lasketaan samalla säävuodella.</p></div>`;
       if (extra === 'fuel') html += '<div class="rh-open"><button type="button" id="paOpen">Oma polttopuu ja ostopolttoaine</button>' +
         '<span class="hint" id="paInfo">Oman polttopuun ja ostopolttoaineen hinnat ja ominaisuudet erikseen; seoksen arvot hakekattilalle.</span></div>';
       if (extra === 'priceFiles') html += `<div class="file"><label for="fPrice">Pörssihinnat (CSV €/MWh, alv 0)</label><input type="file" id="fPrice" accept=".csv,.txt" multiple>` +
@@ -1374,9 +1376,11 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
   function loadOwn(file, text) {
     let rows = parseCsv(text), head = null;
     if (!isNumRow(rows[0]) || rows[0].some(c => /[a-zäö]/i.test(c))) { head = rows[0].map(h => h.toLowerCase()); rows = rows.slice(1); }
-    let iEl, iHeat, iT = -1, iP = -1;
+    let iEl, iHeat, iT = -1, iP = -1, iPv = -1;
     if (head) {
-      iEl = head.findIndex(h => h.includes('sähkö') || h.includes('sahko'));
+      const isPv = h => h.includes('aurinko') || /\bpv\b/.test(h) || h.includes('kwp');
+      iEl = head.findIndex(h => (h.includes('sähkö') || h.includes('sahko')) && !isPv(h));
+      iPv = head.findIndex(isPv);
       iHeat = head.findIndex(h => (h.includes('lämpö') || h.includes('lampo')) && !h.includes('ulko'));
       iT = head.findIndex(h => h.includes('ulkolämpö') || h.includes('ulkolampo') || h.includes('lämpötila'));
       iP = head.findIndex(h => h.includes('pörssi') || h.includes('hinta'));
@@ -1386,14 +1390,23 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
     const el = col(iEl), heat = col(iHeat);
     const good = rows.length === 8760 && el.every(Number.isFinite) && heat.every(Number.isFinite) && Math.min(...el, ...heat) >= 0;
     if (!good) { own = null; $('ownInfo').textContent = `Tiedostossa ${file} on ${rows.length} riviä tai puuttuvia/negatiivisia arvoja. Tarvitaan 8 760 riviä sähköä ja lämpöä (kWh/h).`; return; }
-    own = { el, heat, temp: iT >= 0 ? col(iT) : null }; ownName = file; $('tuotanto').value = 'Oma data';
+    own = { el, heat, temp: iT >= 0 ? col(iT) : null, pv: iPv >= 0 ? col(iPv) : null }; ownName = file; $('tuotanto').value = 'Oma data';
     let msg = `Ladattu ${file}: sähkö ${f0(el.reduce((a, b) => a + b, 0))} kWh/v, lämpö ${f0(heat.reduce((a, b) => a + b, 0))} kWh/v`;
     if (own.temp) msg += `, ulkolämpötila ${f0(own.temp.filter(Number.isFinite).length)} h`;
+    if (own.pv) msg += `, aurinkosähkö ${f0(own.pv.filter(Number.isFinite).length)} h (${f0(own.pv.reduce((a, b) => a + (Number.isFinite(b) ? Math.max(0, b) : 0), 0))} kWh/kWp)`;
     if (iP >= 0) {
       const pr = col(iP), y = yearFrom(file) || $('fPriceYear').value;
       if (pr.some(Number.isFinite)) { prices[y] = Float64Array.from(pr); priceNames[y] = file; $('hintavuosi').value = y; msg += `, pörssihinnat vuodelle ${y}`; updatePriceInfo(); }
     }
-    $('ownInfo').textContent = msg + '.';
+    $('ownInfo').textContent = msg + '. ' + weatherYear(own) + '.';
+  }
+  /* Same weather year as the consumption: own temperature (COP) and own PV yield, like Oma kulutusdata K22. */
+  function weatherYear(o) {
+    const n = a => (a ? a.filter(Number.isFinite).length : 0), t = n(o.temp), v = n(o.pv);
+    if (v > 0 && Math.max(...o.pv.filter(Number.isFinite)) > 1.2) return 'Tarkista aurinkosähkön sarake: yli 1,2 kWh/kWp tunnissa (onko sarakkeessa pörssihinta?)';
+    if (t === 8760 && v === 8760) return 'Säävuosi yhtenäinen: ulkolämpötila ja aurinko samalta vuodelta kuin kulutus';
+    if (t === 0 && v === 0) return 'Sää ja aurinko esimerkkivuodelta; lisää ulkolämpötila ja aurinkosähkön tuotto (kWh/kWp) kulutuksen vuodelta';
+    return `Osittain esimerkkivuodelta (ulkolämpötila ${f0(t)} h, aurinko ${f0(v)} h / 8 760); puuttuvat tunnit esimerkkivuodesta`;
   }
   function loadPrices(file, text) {
     let rows = parseCsv(text), head = null;
@@ -1420,7 +1433,7 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
    * Rakennushaku (web/rakennushaku.html) avautuu dialogiin. Sen "Siirrä laskuriin" lähettää tuntisarjat
    * postMessage-viestinä (web/rakennushaku_silta.js). Erillisestä välilehdestä tiedot tulevat localStoragen kautta
    * osoitteella index.html#rakennushaku. Siirrettävät kentät: sähkö (ilman lämmityssähköä), lämmöntarve,
-   * ulkolämpötila, haetut pörssihinnat sekä lämmitysjärjestelmien teho, hyötysuhde ja hakkeen energiatiheys. */
+   * ulkolämpötila, aurinkosähkön ominaistuotto (kenttä aurinko, kWh/kWp, jos Rakennushaku sen välittää), haetut pörssihinnat sekä lämmitysjärjestelmien teho, hyötysuhde ja hakkeen energiatiheys. */
   const RH_TYPE = 'rakennushaku-siirto', RH_STORE = 'hybridilaskuri.rakennushaku.v1';
   const RH_SYSTEM = { fuel: 'kattila', district: 'kaukolämpö', electric: 'sähkölämmitys', heatpump: 'lämpöpumppu' };
   function rhValid(m) {
@@ -1431,13 +1444,16 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
     if (!rhValid(m)) { msg('Rakennushaun tietoja ei voitu lukea.'); return false; }
     const year = String(m.vuosi || ''), lines = [];
     own = { el: Float64Array.from(m.sahko, Number), heat: Float64Array.from(m.lampo, Number),
-      temp: Array.isArray(m.ulkolampotila) && m.ulkolampotila.length === 8760 ? Float64Array.from(m.ulkolampotila, v => (v === null || v === '' ? NaN : +v)) : null };
+      temp: Array.isArray(m.ulkolampotila) && m.ulkolampotila.length === 8760 ? Float64Array.from(m.ulkolampotila, v => (v === null || v === '' ? NaN : +v)) : null,
+      pv: Array.isArray(m.aurinko) && m.aurinko.length === 8760 ? Float64Array.from(m.aurinko, v => (v === null || v === '' ? NaN : +v)) : null };
     ownName = `Rakennushaku ${year}${m.kohde ? ', ' + m.kohde : ''}`;
     $('tuotanto').value = 'Oma data'; $('skaalaSahko').value = 0; $('skaalaLampo').value = 0;
     const se = own.el.reduce((a, b) => a + b, 0), sh = own.heat.reduce((a, b) => a + b, 0);
     lines.push(`Kulutus ${year}: sähkö ${f0(se / 1000)} MWh/v, lämmöntarve ${f0(sh / 1000)} MWh/v (huippu ${f1((m.yhteensa || {}).lampoHuippu || Math.max(...own.heat))} kW). Tuotantosuunta = Oma data.`);
     if ((m.yhteensa || {}).lammityssahko > 0) lines.push(`Nykyinen lämmityssähkö ${f0(m.yhteensa.lammityssahko / 1000)} MWh/v on lämmöntarpeessa, ei sähkösarjassa.`);
     if (own.temp) lines.push(`Ulkolämpötila ${year}: ${f0(own.temp.filter(Number.isFinite).length)} h, käytössä lämpöpumpun COP-laskennassa.`);
+    if (own.pv) lines.push(`Aurinkosähkön ominaistuotto ${year}: ${f0(own.pv.filter(Number.isFinite).length)} h, käytössä aurinkosähkön laskennassa.`);
+    lines.push(weatherYear(own) + '.');
     const ys = Object.keys(m.hinnat || {}).filter(y => Array.isArray(m.hinnat[y]) && m.hinnat[y].length === 8760).sort();
     ys.forEach(y => { prices[y] = Float64Array.from(m.hinnat[y], v => (v === null || v === '' ? NaN : +v)); priceNames[y] = 'Rakennushaku'; });
     if (ys.length) {

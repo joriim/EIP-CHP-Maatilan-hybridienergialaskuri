@@ -91,7 +91,7 @@ Excel-tiedoston mukana erikseen jaettava käyttöohje ja lähdeluettelo: [laskur
 
 Laskurissa on valmiina **synteettiset esimerkkiprofiilit** lihasikalalle (noin 3 000 paikkaa) ja broilerikasvattamolle. Ne eivät ole minkään tilan mittauksia. Saat oman tilasi tulokset kahdella tavalla:
 
-- **Tuntidata:** valitse tuotantosuunnaksi *Oma data* ja liitä tilasi tunnittainen sähkönkulutus ja lämmöntarve välilehdelle *Oma kulutusdata*. Sähkön tuntidatan saat verkkoyhtiösi palvelusta tai Fingridin Datahubista (oma.datahub.fi).
+- **Tuntidata:** valitse tuotantosuunnaksi *Oma data* ja liitä tilasi tunnittainen sähkönkulutus ja lämmöntarve välilehdelle *Oma kulutusdata*. Liitä samalta vuodelta ulkolämpötila (sarake G) ja aurinkosähkön ominaistuotto kWh/kWp (sarake H), niin lämpöpumppu, aurinkosähkö ja kulutus lasketaan samalla säävuodella. Sähkön tuntidatan saat verkkoyhtiösi palvelusta tai Fingridin Datahubista (oma.datahub.fi).
 - **Vain vuosikulutus:** valitse lähin esimerkkiprofiili ja syötä tilasi vuosikulutukset Ohjauspaneelin soluihin K7 (sähkö) ja L7 (lämpö).
 
 ### Pörssihinnat

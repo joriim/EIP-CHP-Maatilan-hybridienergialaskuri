@@ -142,7 +142,7 @@ Tallenna projekti (*Tallenna projekti*), niin voit palata siihen myöhemmin. *Uu
 ## 7. Siirrä laskuriin
 
 - **Selainversio:** paina *Siirrä laskuriin*. Laskuri ottaa käyttöön Oma data -profiilin, ulkolämpötilan ja hinnat, ja kohdan 1 alle tulee luettelo siirretyistä tiedoista. Tarkista sen jälkeen päälämmitys, polttoaineen hinta ja hinnoittelu.
-- **Excel:** lataa `oma_kulutusdata_<vuosi>.csv` ja liitä sarakkeet A–G *Oma kulutusdata* -välilehdelle ja valitse D4 = Oma data. Pörssihinnat: `hintahistoria_2023-2026.csv` → *Hintahistoria*-välilehti. Tarkemmin: [KAYTTOOHJE.md](KAYTTOOHJE.md).
+- **Excel:** lataa `oma_kulutusdata_<vuosi>.csv` ja liitä sarakkeet A–G *Oma kulutusdata* -välilehdelle ja valitse D4 = Oma data. Rakennushaun vienti ei sisällä aurinkosähkön tuottoa: liitä saman vuoden ominaistuotto (kWh/kWp tunnissa) sarakkeeseen H, jotta aurinkosähkö lasketaan samalla säävuodella kuin kulutus. Pörssihinnat: `hintahistoria_2023-2026.csv` → *Hintahistoria*-välilehti. Tarkemmin: [KAYTTOOHJE.md](KAYTTOOHJE.md).
 
 Viennin sähkösarake on **muu sähkö kuin lämmitys**. Nykyinen lämmityssähkö raportoidaan erikseen, koska laskuri laskee lämpöpumppujen ja sähkökattiloiden sähkön itse.
 

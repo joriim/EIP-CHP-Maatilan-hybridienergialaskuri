@@ -55,18 +55,25 @@ def main():
          dict(TANK=10,HP=20,EB=30,full_load_kw=480,full_months={1,2,3,4,6,7,10,11,12},**orc_kw())),
         ('orc_toimitettu_lampo',{**BROILER,(panel,'C15'):1,(panel,'K62'):'Toimitettu lämpö'},dict(heat_override='broiler',delivered_heat=True,**orc_kw())),
     ]
-    # Own data with own outdoor temperature (Rakennushaku export, Oma kulutusdata E-G).
+    # Own data with own outdoor temperature (Rakennushaku export, Oma kulutusdata E-G; H = own PV yield).
     od='Oma kulutusdata';T5=p.ulkolampotila_C.values+5
     own={(panel,'D4'):'Oma data',(panel,'C10'):1,(panel,'D10'):30}
     for i in range(8760):
         own[(od,'E%d'%(i+2))]=float(p.sikala_sahko_kwh.values[i]);own[(od,'F%d'%(i+2))]=float(p.sikala_lampo_kwh.values[i]);own[(od,'G%d'%(i+2))]=float(T5[i])
     cases.append(('oma_data_oma_lampotila',own,dict(HP=30,T_override=T5)))
+    # Same weather year (0.14.0): own outdoor temperature G and own PV yield H (kWh/kWp). January of H is
+    # left empty, so those hours fall back to the reference year like the temperature.
+    PVo=np.roll(p.pv_kwh_per_kwp.values,24)*.9;PVused=PVo.copy();PVused[:744]=p.pv_kwh_per_kwp.values[:744]
+    sama=dict(own)
+    for i in range(744,8760):sama[(od,'H%d'%(i+2))]=float(PVo[i])
+    cases.append(('oma_data_sama_saavuosi',sama,dict(HP=30,T_override=T5,PV_override=PVused)))
     results=[]
     for name,overrides,kw in cases:
         model.cache=raw.copy();model.cache.update(overrides)
         if 'porssi'in name or name=='lampo_ja_varaaja':model.cache.update({('Pörssihinnat','C'+str(i+2)):float(v*1000) for i,v in enumerate(prices)})
-        kw=dict(kw);T_over=kw.pop('T_override',None);loads=broiler if kw.pop('heat_override',None) else args[:2]
-        model.calculate();expected=sim(*(loads+[args[2],T_over if T_over is not None else args[3]]),**kw);error=0.
+        kw=dict(kw);T_over=kw.pop('T_override',None);PV_over=kw.pop('PV_override',None)
+        loads=broiler if kw.pop('heat_override',None) else args[:2]
+        model.calculate();expected=sim(*(loads+[args[2] if PV_over is None else PV_over,T_over if T_over is not None else args[3]]),**kw);error=0.
         for c,key in columns.items():
             want=expected[key]
             if c=='V':want=expected['eb']-expected['ebgrid']
@@ -113,6 +120,12 @@ def main():
         if name.startswith('orc_taysteho'):
             assert expected['orc_dump'].sum()>0 and expected['orc_tank'].sum()>0
             assert abs(model.get(panel,'K96')-expected['orc_dump'].sum())<1e-6 and abs(model.get(panel,'K97')-expected['full'].sum())<1e-9
+        if name=='oma_data_sama_saavuosi':
+            assert abs(sum(model.get(hr,'M%d'%r) for r in range(2,8762))-200*PVused.sum())<1e-6
+            assert model.get(od,'J20')==8016 and model.get(od,'K20')=='Puuttuvat tunnit esimerkkivuodesta'
+            assert model.get(od,'K22').startswith('Osittain'),model.get(od,'K22')
+        if name=='oma_data_oma_lampotila':assert model.get(od,'K22').startswith('Osittain')  # G full, H empty
+        if name=='oletus':assert model.get(od,'K22').startswith('Valmis profiili')
         if name=='orc_toimitettu_lampo':assert model.get(panel,'G15')==0 and model.get(panel,'K68')==0
     # Boundary changes must expose incomplete service and missing input.
     for name,overrides,want in [

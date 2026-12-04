@@ -1,3 +1,17 @@
+# Julkaisemattomat muutokset: yhtenäinen säävuosi — 4.12.2026
+
+| Tarkistus | Tulos |
+|---|---|
+| Excel–Python-regressio (malli/test_excel.py) | kaikki tapaukset läpäisty; uusi *oma_data_sama_saavuosi* (oma ulkolämpötila G + oma aurinkosähkö H, tammikuu puuttuu → esimerkkivuosi): tuntiero 0, Tuntitase M = 200 kWp × käytetty ominaistuotto, NPV 25 249,78 €; tilasolut J20, K20 ja K22 tarkistettu |
+| Selainversio vs. työkirja (node web/testi.js) | 10 yksityiskohtaista tapausta täsmäävät, uusi *oma_data_sama_saavuosi* 525 arvoa |
+| LibreOffice Calc, uudelleenlaskenta (.xlsx, oma data + G + H) | ei virhearvoja; D34 159 469,144 kWh, E51 15 899,63 €/v ja E54 25 249,78 € samat kuin Python- ja selainmallissa |
+| Tilasolut (riippumaton kaavatulkitsin) | pörssihinta sarakkeessa H → K20 varoittaa (> 1,2 kWh/kWp); G ja H täynnä → K22 *Yhtenäinen*; ei sääsarjoja → K22 kehottaa täyttämään |
+| Käyttöliittymä Chromiumissa | CSV, jossa sarakkeet *Ulkolämpötila* ja *Aurinkosähkö (kWh/kWp)*: molemmat tunnistetaan, ilmoitus *Säävuosi yhtenäinen*; ei skriptivirheitä |
+| Rakenne (scripts/tarkista_xlsx_rakenne.py), Python- ja polttoainetestit | läpäisty |
+| Oletusesimerkki | ennallaan (kassasäästö 17 493 €/v, NPV 57 994 €) |
+
+Microsoft Exceliä ei ole testattu tässä ympäristössä.
+
 # Version 0.13.0 tarkistukset — 10.11.2026
 
 | Tarkistus | Tulos |
