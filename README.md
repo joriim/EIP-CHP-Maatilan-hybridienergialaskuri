@@ -1,4 +1,4 @@
-# Maatilan hybridienergialaskuri 0.13.0
+# Maatilan hybridienergialaskuri 0.14.0
 
 Excel-laskuri, jolla sika- tai siipikarjatila voi arvioida, kannattaako olemassa olevan hake- tai biokaasulämmityksen rinnalle hankkia aurinkosähköä, sähköakkua, lämpöpumppua, sähkökattilaa, lämpövaraajaa tai CHP-sähköntuotantoa.
 
@@ -18,6 +18,13 @@ Laskuri on tehty **EIP CHP Energiaälykäs eteläpohjalainen maatila** -hankkees
 **Laskurin kehittämisessä on hyödynnetty tekoälyä** laskentakaavojen ja koodin tarkastelussa, dokumentoinnissa sekä vaihtoehtojen luonnostelussa. Tekoälyä voi käyttää myös oman tilan lähtötietojen jäsentämiseen ja syötön valmisteluun. Suosittelemme kokeilemaan Microsoft Copilotia Excelissä, OpenAI:n ChatGPT for Excel -lisäosaa tai Anthropicin Claude for Excel -lisäosaa. Asennuslähteet, käyttörajojen täsmennykset ja valmiit esimerkkikehotteet ovat [Excel-käyttöohjeen tekoälyosiossa](laskuri/README_EXCEL.md#13-tekoäly-laskurin-kehittämisessä-ja-käytössä). Saatavuus riippuu palvelusta, tilauksesta ja organisaation asetuksista.
 
 **[Lue esittely, käyttö- ja kehitysopas](docs/OPAS.md).** Opas kertoo, mitä laskuri laskee, miten oman tilan tiedot syötetään, miten vaihtoehtoja vertaillaan ja miten laskuria voi kehittää avoimilla lisensseillä. Käyttäjä valitsee laitteiden koot tai antaa makroversion etsiä parhaan kokoonpanon antamistaan vaihtoehdoista. CHP on yksinkertaistettu sähköosuusmalli; laitoksen prosessia tai biokaasuprosessia ei mallinneta.
+
+## Uutta versiossa 0.14.0
+
+- **Sää, aurinko ja kulutus samalta vuodelta.** *Oma kulutusdata* -välilehden uuteen sarakkeeseen H voi liittää aurinkosähkön ominaistuoton (kWh/kWp tunnissa). Kun tuotantosuunta on Oma data, aurinkosähkö lasketaan siitä ja lämpöpumpun COP sarakkeen G ulkolämpötilasta, joten kulutus, lämpöpumppu ja aurinkosähkö lasketaan samalla säävuodella. Tarkistus K22 kertoo, onko säävuosi yhtenäinen.
+- **Rakennushaku 0.8.0 tuo aurinkosähkön tuoton.** Sen vienti `oma_kulutusdata_<vuosi>.csv` liitetään sarakkeisiin A–H sellaisenaan, ja pörssihinta (sarake I) *Hintahistoria*-välilehdelle. Selainversion *Siirrä laskuriin* välittää myös aurinkosähkön tuoton.
+- Repositorio siirtyi SEAMKin organisaatioon: github.com/SeAMKedu/maatilan-hybridienergialaskuri, selainversio seamkedu.github.io/maatilan-hybridienergialaskuri.
+- Lisäksi selainversion vastuunrajoitus, polttoainemoduuli ja EU-osarahoitustunnus (muutosloki).
 
 ## Uutta versiossa 0.13.0
 

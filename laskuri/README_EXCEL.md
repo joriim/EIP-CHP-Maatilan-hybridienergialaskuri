@@ -1,7 +1,7 @@
 # Maatilan hybridienergialaskuri – Excel-mallin käyttöohje
 
-**Mallin versio:** 0.13.0  
-**Ohje päivitetty:** 10.11.2026  
+**Mallin versio:** 0.14.0  
+**Ohje päivitetty:** 4.12.2026  
 **Työkirjat:** Maatilan_hybridienergialaskuri.xlsx (ilman makroja) ja Maatilan_hybridienergialaskuri.xlsm (lisäksi kokoonpanon optimointi)  
 **Tekijät:** Suvi Karirinne ja Miiro Jääskeläinen, Seinäjoen ammattikorkeakoulu (SEAMK), Maatalous ja energia -tutkimusryhmä  
 **Hanke:** EIP CHP Energiaälykäs eteläpohjalainen maatila
@@ -65,7 +65,7 @@ Esimerkkiprofiilit ovat synteettisiä. Ne eivät ole mitattuja tiloja eikä niid
    - ulkolämpötila (°C) sarakkeeseen **G**: lämpöpumpun COP ja pakkasraja käyttävät sitä (Tuntitase BR)
    - aurinkosähkön ominaistuotto (**kWh/kWp tunnissa**) sarakkeeseen **H**: aurinkosähkön tuotto = H × aurinkosähkön teho (Tuntitase M). Lähteeksi käy esimerkiksi PVGIS-tuntisarja tai oman voimalan tuntituotto jaettuna voimalan nimellisteholla (kWp). Tunnin arvo on enintään noin 1 kWh/kWp; vuosisumma (J21) on Suomessa tyypillisesti 800–1 000 kWh/kWp suuntauksesta riippuen.
 
-   Puuttuvat tunnit otetaan esimerkkivuodesta. Tarkistustaulukon **K22** kertoo, ovatko ulkolämpötila ja aurinko samalta vuodelta kuin kulutus. Rakennushaun (https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html) vienti `oma_kulutusdata_<vuosi>.csv` liitetään sarakkeisiin A–G sellaisenaan ja sen hintasarake H Hintahistoria-välilehden vuoden sarakkeeseen, **ei** Oma kulutusdata -välilehden sarakkeeseen H. Rakennushaun vienti ei sisällä aurinkosähkön tuottoa.
+   Puuttuvat tunnit otetaan esimerkkivuodesta. Tarkistustaulukon **K22** kertoo, ovatko ulkolämpötila ja aurinko samalta vuodelta kuin kulutus. Rakennushaun (https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html) vienti `oma_kulutusdata_<vuosi>.csv` sisältää molemmat samalta vuodelta: liitä sen sarakkeet A–H sellaisenaan soluun A1 ja hintasarake I Hintahistoria-välilehden vuoden sarakkeeseen, **ei** Oma kulutusdata -välilehdelle.
 
 Kulutussarjojen yksikkö on **kWh tunnissa**, eli jokaisen rivin tulee sisältää kyseisen tunnin energia. Todellinen nolla ja puuttuva havainto ovat eri asioita: älä täydennä tuntematonta kulutusta nollaksi ilman perustetta.
 

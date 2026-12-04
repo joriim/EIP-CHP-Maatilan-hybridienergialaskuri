@@ -1,6 +1,6 @@
 # Muutosloki
 
-## Julkaisematon (2026-11-10): selainversion syötteet
+## 0.14.0 (2026-12-04): yhtenäinen säävuosi, selainversion syötteet ja siirto SEAMKin organisaatioon
 
 **Uutta**
 - Selainversio: sivun yläosassa vastuunrajoitus: sovellus, malli ja lähteet ovat avoimia, ja käyttäjä vastaa syöttämiensä ja käyttämiensä tietojen oikeellisuudesta, käyttöoikeudesta ja soveltuvuudesta; menneillä markkina- ja säätiedoilla mallinnettu kannattavuus ei ole tae tulevasta. Sama maininta Excel-työkirjoihin (Ohjauspaneeli B81, Menetelmä ja lähteet C6) ja Excelin käyttöohjeeseen.
@@ -10,6 +10,8 @@
 - **Yhtenäinen sää- ja aurinkovuosi.** *Oma kulutusdata* -välilehdellä on uusi valinnainen sarake H: aurinkosähkön ominaistuotto (kWh/kWp tunnissa). Kun D4 = Oma data, Tuntitase M laskee aurinkosähkön siitä (negatiivinen nollana, puuttuva tunti esimerkkivuodesta) samoin kuin sarakkeen G ulkolämpötila ohjaa lämpöpumpun COP:ta (BR). Näin lämpöpumppu, aurinkosähkö ja kulutus lasketaan samalla säävuodella. Valmiit esimerkkiprofiilit eivät muutu.
 - Excel: *Oma kulutusdata* -välilehden ohjeet ja tarkistukset siirretty sarakkeisiin I–K; uudet tarkistukset J20–K20 (aurinkosähkön tunnit, varoitus yli 1,2 kWh/kWp:n arvoista, esim. vahingossa liitetty pörssihinta), J21 (vuosituotto kWh/kWp) ja K22 (säävuoden tila). Arvon tarkistus sarakkeelle H (0–1,2). Ohje K3 ja *Menetelmä ja lähteet* päivitetty.
 - Selainversio: oman CSV:n sarake *Aurinkosähkö (kWh/kWp)* (tai *PV*, *kWp*) tunnistetaan ja korvaa esimerkkivuoden tuoton; ilmoitus kertoo säävuoden tilan. Rakennushaun siirtoviesti hyväksyy valinnaisen kentän `aurinko` (8 760 h, kWh/kWp), jos Rakennushaku myöhemmin välittää sen.
+- Rakennushaku 0.8.0 vie aurinkosähkön tuoton sarakkeeseen H ja pörssihinnan sarakkeeseen I; *Oma kulutusdata* -välilehdelle liitetään sarakkeet A–H (ohje K3 ja käyttöohjeet päivitetty). Silta välittää kentän `aurinko`, ja selainversioon on upotettu Rakennushaku 0.8.0.
+- Repositorio siirretty: github.com/SeAMKedu/maatilan-hybridienergialaskuri ja selainversio seamkedu.github.io/maatilan-hybridienergialaskuri; osoitteet päivitetty ohjeisiin, työkirjoihin ja Word-oppaisiin. Word-oppaat (README_EXCEL.docx, OPAS.docx) koottu uudelleen Markdown-versioista, konseptikuva ja käsitekartat päivitetty (versio, ORC, FCR-D ylös ja alas, SEAMK).
 - Testit: uusi tapaus *oma_data_sama_saavuosi* (oma ulkolämpötila + oma aurinkosähkö, tammikuu puuttuu → esimerkkivuosi) Excel–Python (malli/test_excel.py) ja Excel–selain (web/testi.js, web/vertailu_excel.json).
 
 **Muutettua**

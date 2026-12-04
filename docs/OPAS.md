@@ -1,6 +1,6 @@
 # Maatilan hybridienergialaskuri – esittely, käyttö ja jatkokehitys
 
-Ohje versiolle 0.12.0. Päivitetty 9.11.2026.
+Ohje versiolle 0.14.0. Päivitetty 4.12.2026.
 
 ## Mikä laskuri on?
 

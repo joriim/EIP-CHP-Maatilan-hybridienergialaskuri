@@ -1,4 +1,4 @@
-# Menetelmä 0.13.0
+# Menetelmä 0.14.0
 
 ## Aika ja järjestelmäraja
 
@@ -80,7 +80,7 @@ C33=0,01 h/h on oma herkkyysoletus, ei havaittu aktivointi. FCR-N, aFRR, mFRR ja
 
 Oman tilan tuntiprofiilit voi tuottaa Rakennushaulla (selainversion kohta 1). Rakennushaku mallintaa valittujen rakennusten lämmön ja sähkön tunneittain ulkolämpötilan mukaan ja kalibroi tason tilan vuosi-, kuukausi- tai tuntikulutukseen. Sen menetelmät, oletukset ja lähteet on kuvattu Rakennushaun dokumentissa *Menetelmät ja lähteet* (github.com/SeAMKedu/Rakennushaku, docs/MENETELMAT_JA_LAHTEET.md).
 
-Siirrossa laskuriin sähkösarja on muu sähkö kuin nykyinen lämmityssähkö, koska laskuri tuottaa lämmön omista lähteistään; lämmöntarve on toimitettua lämpöä. Ulkolämpötila korvaa esimerkkivuoden lämpöpumpun COP:ssa ja pakkasrajassa. Rakennushaku ei välitä aurinkosähkön tuottoa, joten se tulee esimerkkivuodesta, ellei käyttäjä lisää saman vuoden ominaistuottoa (Excel: Oma kulutusdata H; selain: CSV-sarake *Aurinkosähkö (kWh/kWp)*). Lämmitysjärjestelmien tehojen summa asetetaan päälämmityksen tehoksi. Kattilan hyötysuhde ja hakkeen energiatiheys siirretään, kun tilalla on yksi kattila tai hakekattila. Pelletti-, öljy-, kaukolämpö-, sähkö- ja lämpöpumppulämmitystä laskuri ei mallinna lähtötilanteena; niistä annetaan huomautus.
+Siirrossa laskuriin sähkösarja on muu sähkö kuin nykyinen lämmityssähkö, koska laskuri tuottaa lämmön omista lähteistään; lämmöntarve on toimitettua lämpöä. Ulkolämpötila korvaa esimerkkivuoden lämpöpumpun COP:ssa ja pakkasrajassa. Rakennushaku (0.8.0) välittää myös saman vuoden aurinkosähkön ominaistuoton tilan kohdalta (Open-Meteo, ERA5; 40°, etelä, häviöt 14 %), ja se korvaa esimerkkivuoden tuoton (Excel: Oma kulutusdata H). ERA5:n vuosisäteily on Etelä-Pohjanmaalla muutaman prosentin PVGIS-SARAH3:a suurempi; menetelmä ja vertailu on kuvattu Rakennushaun menetelmäkuvauksen luvussa 5. Lämmitysjärjestelmien tehojen summa asetetaan päälämmityksen tehoksi. Kattilan hyötysuhde ja hakkeen energiatiheys siirretään, kun tilalla on yksi kattila tai hakekattila. Pelletti-, öljy-, kaukolämpö-, sähkö- ja lämpöpumppulämmitystä laskuri ei mallinna lähtötilanteena; niistä annetaan huomautus.
 
 ## Oma polttopuu
 

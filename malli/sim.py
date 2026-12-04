@@ -1,4 +1,4 @@
-"""Hourly rule dispatch 0.13.0; all flows kWh per one-hour step.
+"""Hourly rule dispatch 0.14.0; all flows kWh per one-hour step.
 
 SOC is usable AC discharge energy; charge efficiency 0.9, discharge efficiency 1.
 Reserve activation is an expected-energy scenario, not frequency replay.

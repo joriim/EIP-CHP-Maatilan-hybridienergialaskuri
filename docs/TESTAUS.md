@@ -1,4 +1,4 @@
-# Julkaisemattomat muutokset: yhtenäinen säävuosi — 4.12.2026
+# Version 0.14.0 tarkistukset — 4.12.2026
 
 | Tarkistus | Tulos |
 |---|---|
@@ -7,6 +7,8 @@
 | LibreOffice Calc, uudelleenlaskenta (.xlsx, oma data + G + H) | ei virhearvoja; D34 159 469,144 kWh, E51 15 899,63 €/v ja E54 25 249,78 € samat kuin Python- ja selainmallissa |
 | Tilasolut (riippumaton kaavatulkitsin) | pörssihinta sarakkeessa H → K20 varoittaa (> 1,2 kWh/kWp); G ja H täynnä → K22 *Yhtenäinen*; ei sääsarjoja → K22 kehottaa täyttämään |
 | Käyttöliittymä Chromiumissa | CSV, jossa sarakkeet *Ulkolämpötila* ja *Aurinkosähkö (kWh/kWp)*: molemmat tunnistetaan, ilmoitus *Säävuosi yhtenäinen*; ei skriptivirheitä |
+| Rakennushaku 0.8.0 -liitos | silta välittää aurinkosähkön (`aurinko`); Chromiumissa siirto asettaa Oma data -profiilin, ulkolämpötilan ja aurinkosähkön (8 760 h kumpikin), ilmoitus *Säävuosi yhtenäinen*, ei skriptivirheitä; scripts/test_rakennushaku.py läpäisty |
+| Word-oppaat ja kuvat | README_EXCEL.docx ja OPAS.docx koottu Markdownista (vanha tiedosto tyylipohjana, EU-tunnus lopussa), LibreOffice-PDF tarkistettu; konseptikuva ja käsitekartat (SVG → PNG) tarkistettu silmämääräisesti |
 | Rakenne (scripts/tarkista_xlsx_rakenne.py), Python- ja polttoainetestit | läpäisty |
 | Oletusesimerkki | ennallaan (kassasäästö 17 493 €/v, NPV 57 994 €) |
 

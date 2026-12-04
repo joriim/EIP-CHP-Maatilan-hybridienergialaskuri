@@ -36,7 +36,7 @@ class Rakennushaku(unittest.TestCase):
         # laskuri hyväksyy viestin vain omasta Rakennushaku-kehyksestään
         self.assertRegex(app, r"ev\.source !== \$\('rhFrame'\)\.contentWindow")
         # siirrettävät kentät
-        for key in ('sahko', 'lampo', 'ulkolampotila', 'hinnat', 'piirit', 'vuosi'):
+        for key in ('sahko', 'lampo', 'ulkolampotila', 'aurinko', 'hinnat', 'piirit', 'vuosi'):
             self.assertTrue(re.search(r'\b%s:' % key, silta), key)
             self.assertIn('m.%s' % key, app)
 

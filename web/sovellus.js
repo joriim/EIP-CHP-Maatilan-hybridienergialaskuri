@@ -111,7 +111,7 @@
         html += row(['korko', 'Laskentakorko (nettonykyarvo, NPV)', '%', 'C27', N(0.5, 0)]);
       }
       fields.forEach(f => { html += row(f); });
-      if (extra === 'ownFiles') html += `<div class="rh-open"><button type="button" id="rhOpen">Hae tila Rakennushaulla</button><span class="hint">Rakennukset kartalta, kulutus, säätiedot ja pörssihinnat suoraan laskuriin. <a href="https://github.com/SeAMKedu/maatilan-hybridienergialaskuri/blob/main/docs/OMAT_RAKENNUSTIEDOT.md" target="_blank" rel="noopener">Ohje omien tietojen antamiseen</a>.</span></div><ul class="rh-sum hint" id="rhSum" hidden></ul><div class="file"><label for="fOwn">Oma kulutusdata tai Rakennushaun vienti (CSV, 8 760 h)</label><input type="file" id="fOwn" accept=".csv,.txt"><p class="hint" id="ownInfo">Esimerkkiprofiilit ovat synteettisiä. Rakennushaun tiedosto oma_kulutusdata_&lt;vuosi&gt;.csv tuo sähkön, lämmön, ulkolämpötilan ja hinnat kerralla. Saman vuoden aurinkosähkön tuoton voi lisätä sarakkeena <i>Aurinkosähkö (kWh/kWp)</i>, jolloin lämpöpumppu, aurinkosähkö ja kulutus lasketaan samalla säävuodella.</p></div>`;
+      if (extra === 'ownFiles') html += `<div class="rh-open"><button type="button" id="rhOpen">Hae tila Rakennushaulla</button><span class="hint">Rakennukset kartalta, kulutus, säätiedot ja pörssihinnat suoraan laskuriin. <a href="https://github.com/SeAMKedu/maatilan-hybridienergialaskuri/blob/main/docs/OMAT_RAKENNUSTIEDOT.md" target="_blank" rel="noopener">Ohje omien tietojen antamiseen</a>.</span></div><ul class="rh-sum hint" id="rhSum" hidden></ul><div class="file"><label for="fOwn">Oma kulutusdata tai Rakennushaun vienti (CSV, 8 760 h)</label><input type="file" id="fOwn" accept=".csv,.txt"><p class="hint" id="ownInfo">Esimerkkiprofiilit ovat synteettisiä. Rakennushaun tiedosto oma_kulutusdata_&lt;vuosi&gt;.csv tuo sähkön, lämmön, ulkolämpötilan, aurinkosähkön tuoton (kWh/kWp) ja hinnat kerralla, jolloin lämpöpumppu, aurinkosähkö ja kulutus lasketaan samalla säävuodella.</p></div>`;
       if (extra === 'fuel') html += '<div class="rh-open"><button type="button" id="paOpen">Oma polttopuu ja ostopolttoaine</button>' +
         '<span class="hint" id="paInfo">Oman polttopuun ja ostopolttoaineen hinnat ja ominaisuudet erikseen; seoksen arvot hakekattilalle.</span></div>';
       if (extra === 'priceFiles') html += `<div class="file"><label for="fPrice">Pörssihinnat (CSV €/MWh, alv 0)</label><input type="file" id="fPrice" accept=".csv,.txt" multiple>` +
@@ -551,7 +551,7 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
    * Rakennushaku (web/rakennushaku.html) avautuu dialogiin. Sen "Siirrä laskuriin" lähettää tuntisarjat
    * postMessage-viestinä (web/rakennushaku_silta.js). Erillisestä välilehdestä tiedot tulevat localStoragen kautta
    * osoitteella index.html#rakennushaku. Siirrettävät kentät: sähkö (ilman lämmityssähköä), lämmöntarve,
-   * ulkolämpötila, aurinkosähkön ominaistuotto (kenttä aurinko, kWh/kWp, jos Rakennushaku sen välittää), haetut pörssihinnat sekä lämmitysjärjestelmien teho, hyötysuhde ja hakkeen energiatiheys. */
+   * ulkolämpötila, aurinkosähkön ominaistuotto (kenttä aurinko, kWh/kWp; Rakennushaku 0.8.0), haetut pörssihinnat sekä lämmitysjärjestelmien teho, hyötysuhde ja hakkeen energiatiheys. */
   const RH_TYPE = 'rakennushaku-siirto', RH_STORE = 'hybridilaskuri.rakennushaku.v1';
   const RH_SYSTEM = { fuel: 'kattila', district: 'kaukolämpö', electric: 'sähkölämmitys', heatpump: 'lämpöpumppu' };
   function rhValid(m) {
@@ -724,7 +724,7 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
   const fiNum = v => (ok(v) ? String(Math.round(v * 1000) / 1000).replace('.', ',') : '');
   function csvRows(rows) { return rows.map(r => r.map(x => (typeof x === 'number' ? fiNum(x) : `"${String(x).replace(/"/g, '""')}"`)).join(';')).join('\r\n'); }
   function resultsCsv(r) {
-    const e = r.econ, en = r.energy, out = [['Maatilan hybridienergialaskuri 0.13.0', new Date().toISOString().slice(0, 10)], ['Tila', r.status], []];
+    const e = r.econ, en = r.energy, out = [['Maatilan hybridienergialaskuri 0.14.0', new Date().toISOString().slice(0, 10)], ['Tila', r.status], []];
     out.push(['YHTEENVETO', 'Arvo', 'Yksikkö']);
     [['Kassasäästö ylläpidon jälkeen', e.cash, '€/v'], ['NPV', e.npv, '€'], ['Takaisinmaksuaika', e.payback, 'v'], ['Investointi brutto', e.gross, '€'],
       ['Tuki', e.subsidy, '€'], ['Nettoinvestointi', e.net, '€'], ['Energiasäästö', e.energySaving, '€/v'], ['Reservituotto', e.reserve.farm, '€/v'],
@@ -815,7 +815,7 @@ svg text{fill:var(--muted);font-size:12px;font-family:Arial,Helvetica,sans-serif
       });
     });
     $('fPriceClear').addEventListener('click', () => { prices = {}; priceNames = {}; updatePriceInfo(); render(); });
-    $('tSave').addEventListener('click', () => download('hybridilaskuri_lahtotiedot.json', JSON.stringify({ versio: '0.13.0', lahtotiedot: diffParams(readInputs()), polttoaine: paState }, null, 2), 'application/json'));
+    $('tSave').addEventListener('click', () => download('hybridilaskuri_lahtotiedot.json', JSON.stringify({ versio: '0.14.0', lahtotiedot: diffParams(readInputs()), polttoaine: paState }, null, 2), 'application/json'));
     $('tOpenBtn').addEventListener('click', () => $('tOpen').click());
     $('tOpen').addEventListener('change', ev => {
       const f = ev.target.files[0]; if (!f) return;

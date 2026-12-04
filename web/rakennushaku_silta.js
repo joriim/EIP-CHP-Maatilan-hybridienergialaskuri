@@ -38,7 +38,7 @@
     const area = document.querySelector('#results h3');
     return {
       type: TYPE, versio: 1, vuosi: r.year, kohde: area ? area.textContent.replace(/^Tuntiprofiili \d+,?\s*/, '') : '',
-      sahko: r.electricity, lampo: r.heat, ulkolampotila: r.temperature, hinnat: ps, piirit: circuits,
+      sahko: r.electricity, lampo: r.heat, ulkolampotila: r.temperature, aurinko: r.pv || null, hinnat: ps, piirit: circuits,
       yhteensa: { sahko: r.totals.electricity_kwh, lampo: r.totals.heat_kwh, sahkoHuippu: r.totals.electricity_peak_kw,
         lampoHuippu: r.totals.heat_peak_kw, lammityssahko: r.totals.heating_el_kwh || 0 },
     };
@@ -64,7 +64,7 @@
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'toLaskuri'; b.className = 'btn small primary';
     b.textContent = window.parent !== window ? 'Siirrä laskuriin' : 'Avaa laskurissa';
-    b.title = 'Siirtää sähkön, lämmön, ulkolämpötilan ja haetut pörssihinnat suoraan Maatilan hybridienergialaskuriin.';
+    b.title = 'Siirtää sähkön, lämmön, ulkolämpötilan, aurinkosähkön tuoton ja haetut pörssihinnat suoraan Maatilan hybridienergialaskuriin.';
     b.addEventListener('click', () => send(b));
     actions.insertBefore(b, actions.firstChild);
     const csv = document.getElementById('dlCsv');

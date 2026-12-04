@@ -30,8 +30,8 @@
 <rect x="50" y="450" width="450" height="190" rx="18" fill="#FFFFFF" stroke="#DED9E6" stroke-width="2"/>
 <rect x="72" y="475" width="6" height="32" rx="3" fill="#542583"/>
 <text x="95" y="500.96" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#542583">Sää ja tuotanto</text>
-<text x="78" y="550.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Ulkolämpötila</text>
-<text x="78" y="582.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Aurinkosähkön tuntiprofiili</text>
+<text x="78" y="550.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Ulkolämpötila (G)</text>
+<text x="78" y="582.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Aurinkosähkö, kWh/kWp (H)</text>
 <text x="78" y="614.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Laitteiden koot ja hyötysuhteet</text>
 <rect x="50" y="660" width="450" height="190" rx="18" fill="#FFFFFF" stroke="#DED9E6" stroke-width="2"/>
 <rect x="72" y="685" width="6" height="32" rx="3" fill="#542583"/>
@@ -52,7 +52,7 @@
 <text x="652" y="323.86" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#FFFFFF">Yhteinen aikakanta: kiinteä EET (UTC+2)</text>
 <rect x="650" y="360" width="500" height="155" rx="14" fill="#ECF3F8"/>
 <text x="675" y="402.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#245E85">SÄHKÖJÄRJESTELMÄ</text>
-<text x="675" y="451.14" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="400" fill="#273145">Aurinkosähkö · verkko · akku</text>
+<text x="675" y="451.14" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="400" fill="#273145">Aurinko · ORC · verkko · akku</text>
 <text x="675" y="492.14" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="400" fill="#273145">Tilan sähkönkulutus</text>
 <polyline points="900,525 900,555" fill="none" stroke="#A45A16" stroke-width="4" stroke-linejoin="round"/>
 <polygon points="900.0,555.0 893.8,543.6 906.2,543.6" fill="#A45A16"/>
@@ -62,11 +62,11 @@
 <polygon points="900.0,665.0 893.8,653.6 906.2,653.6" fill="#A45A16"/>
 <rect x="650" y="681" width="500" height="175" rx="14" fill="#FBF0E4"/>
 <text x="675" y="722.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#975018">LÄMPÖJÄRJESTELMÄ</text>
-<text x="675" y="768.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Nykyinen hake- / biokaasulämpö</text>
+<text x="675" y="768.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Hake- / biokaasukattila, ORC</text>
 <text x="675" y="805.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Lämpöpumppu · sähkökattila</text>
 <text x="675" y="842.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#273145">Lämpövaraaja ja lämmöntarve</text>
 <rect x="650" y="881" width="500" height="130" rx="14" fill="#F0EBF7"/>
-<text x="675" y="922.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#542583">AKKU JA FCR-D YLÖS</text>
+<text x="675" y="922.5" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#542583">AKKU JA FCR-D YLÖS / ALAS</text>
 <text x="675" y="963.68" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#273145">Reservikapasiteetti, aktivointienergia</text>
 <text x="675" y="998.68" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#273145">ja vaikutus akun varaukseen</text>
 <rect x="1290" y="265" width="460" height="210" rx="18" fill="#FFFFFF" stroke="#DED9E6" stroke-width="2"/>
@@ -92,5 +92,5 @@
 <text x="80" y="1135.78" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#542583">VERTAILU: nykyinen järjestelmä ↔ käyttäjän valitsemat hybridivaihtoehdot</text>
 <text x="80" y="1172.68" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#273145">Laitekoot, hinnat ja ohjaus vaihdetaan – sama tilan energiantarve säilyy vertailun perustana.</text>
 <text x="52" y="1228.04" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#5D6170">Konseptikuva: yhteydet kuvaavat mallin osakokonaisuuksia, eivät putkitusta tai kaikkia energiavirtoja.</text>
-<text x="52" y="1268.04" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#5D6170">Versio 0.9.1 · 22.10.2026 · EIP CHP / SEAMK · CC BY 4.0 · Nykyversio ei mallinna CHP-prosessia.</text>
+<text x="52" y="1268.04" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#5D6170">Versio 0.14.0 · 4.12.2026 · EIP CHP / SEAMK · CC BY 4.0 · ORC on yksinkertaistettu sähköosuusmalli; kattilan prosessia ei mallinneta.</text>
 </svg>
