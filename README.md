@@ -40,7 +40,7 @@ Laskuri on tehty **EIP CHP Energiaälykäs eteläpohjalainen maatila** -hankkees
 - haetut pörssihinnat 2023–2026 → hintahistoria, hintavuodeksi tarkasteluvuosi
 - lämmitysjärjestelmien teho, kattilan hyötysuhde ja hakkeen energiatiheys → vastaavat syötteet
 
-Excel-versiossa sama aineisto tuodaan Rakennushaun CSV-viennillä *Oma kulutusdata* -välilehden sarakkeisiin A–G ja *Hintahistoria*-välilehdelle; työkirjan ohjeteksti ja kaavat eivät muutu. Rakennushaku on myös erillisenä: https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html. Selainversion ilme noudattaa SEAMKin brändikäsikirjaa (2025/03).
+Excel-versiossa sama aineisto tuodaan Rakennushaun CSV-viennillä *Oma kulutusdata* -välilehden sarakkeisiin A–G ja *Hintahistoria*-välilehdelle; työkirjan ohjeteksti ja kaavat eivät muutu. Rakennushaku on myös erillisenä: https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html. Selainversion ilme noudattaa SEAMKin brändikäsikirjaa (2025/03).
 
 ## Uutta versiossa 0.10.0
 
@@ -111,13 +111,13 @@ Pörssihintoja ei jaeta laskurin mukana, koska niiden käyttöehdot määrää h
 
 ## Selainversio
 
-**Avaa laskuri selaimessa:** https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/ (GitHub Pages; toimii myös avaamalla [web/index.html](web/index.html) omalta koneelta).
+**Avaa laskuri selaimessa:** https://seamkedu.github.io/maatilan-hybridienergialaskuri/ (GitHub Pages; toimii myös avaamalla [web/index.html](web/index.html) omalta koneelta).
 
 Selainversiossa on sama laskenta ja samat tulokset kuin Excel-työkirjassa. Laskenta tehdään selaimessa, eivätkä ladatut tiedostot lähde koneelta. Rakennushaku avautuu laskurin sisällä (kohta 1, *Hae tila Rakennushaulla*); se lähettää rajapinnoille vain sijainnin, kiinteistötunnuksen, osoitehaun ja vuoden, ja käyttäjä tarvitsee Maanmittauslaitoksen ilmaisen API-avaimen. Lähtötiedot voi tallentaa JSON-tiedostoon tai jakaa linkkinä, ja tulokset saa CSV-tiedostoina.
 
 Kehittäjälle: laskentamalli on [web/malli.js](web/malli.js), käyttöliittymä [web/sovellus.js](web/sovellus.js) ja sivupohja [web/sovellus.html](web/sovellus.html). `python scripts/rakenna_web.py` kokoaa niistä ja `data/`-kansiosta `web/index.html`:n. `node web/testi.js` vertaa tuloksia työkirjaan (vertailuarvot `web/vertailu_excel.json`, päivitys `python malli/vie_vertailu.py laskuri/Maatilan_hybridienergialaskuri.xlsm`).
 
-Rakennushaku on [joriim/eip-chp-rakennushaku](https://github.com/joriim/eip-chp-rakennushaku)-repositorion selainversio (MIT). `web/rakennushaku.html` on sen koottu sivu, johon `scripts/rakenna_web.py` lisää siirtosillan [web/rakennushaku_silta.js](web/rakennushaku_silta.js). Rakennushaun päivitys: `python scripts/rakenna_web.py --rakennushaku <polku>/web/rakennushaku.html`.
+Rakennushaku on [SeAMKedu/Rakennushaku](https://github.com/SeAMKedu/Rakennushaku)-repositorion selainversio (MIT). `web/rakennushaku.html` on sen koottu sivu, johon `scripts/rakenna_web.py` lisää siirtosillan [web/rakennushaku_silta.js](web/rakennushaku_silta.js). Rakennushaun päivitys: `python scripts/rakenna_web.py --rakennushaku <polku>/web/rakennushaku.html`.
 
 ## Palaute ja parannusehdotukset
 

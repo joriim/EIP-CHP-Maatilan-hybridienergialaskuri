@@ -6,7 +6,7 @@
 **Tekijät:** Suvi Karirinne ja Miiro Jääskeläinen, Seinäjoen ammattikorkeakoulu (SEAMK), Maatalous ja energia -tutkimusryhmä  
 **Hanke:** EIP CHP Energiaälykäs eteläpohjalainen maatila
 
-Laskurista on myös selainversio samalla laskennalla: https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/. Tilan oman kulutusprofiilin voi tehdä Rakennushaulla: https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html
+Laskurista on myös selainversio samalla laskennalla: https://seamkedu.github.io/maatilan-hybridienergialaskuri/. Tilan oman kulutusprofiilin voi tehdä Rakennushaulla: https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html
 
 **Käyttäjän vastuu.** Käyttäjä vastaa syöttämistään lähtötiedoista sekä investointi- ja käyttökustannuksista. Käyttäjä vastaa myös siitä, mihin historialliseen tai skenaarioituun sähkön, lämmön tai polttoaineen hintaan tai hintaennusteeseen hän perustaa tällä työkalulla tekemänsä teknis-taloudellisen mallinnuksen tai ennusteen. Laskuri ei ennusta hintoja: valittu hintavuosi tai skenaario toistetaan koko pitoajan. Kannattavuus mallinnetaan menneiden vuosien markkina- ja säätiedoilla, eikä mallinnettu kannattavuus ole tae tulevasta kannattavuudesta: sähkön, lämmön ja polttoaineiden hinnat sekä sää voivat poiketa merkittävästi laskennassa käytetyistä.
 
@@ -65,7 +65,7 @@ Esimerkkiprofiilit ovat synteettisiä. Ne eivät ole mitattuja tiloja eikä niid
    - ulkolämpötila (°C) sarakkeeseen **G**: lämpöpumpun COP ja pakkasraja käyttävät sitä (Tuntitase BR)
    - aurinkosähkön ominaistuotto (**kWh/kWp tunnissa**) sarakkeeseen **H**: aurinkosähkön tuotto = H × aurinkosähkön teho (Tuntitase M). Lähteeksi käy esimerkiksi PVGIS-tuntisarja tai oman voimalan tuntituotto jaettuna voimalan nimellisteholla (kWp). Tunnin arvo on enintään noin 1 kWh/kWp; vuosisumma (J21) on Suomessa tyypillisesti 800–1 000 kWh/kWp suuntauksesta riippuen.
 
-   Puuttuvat tunnit otetaan esimerkkivuodesta. Tarkistustaulukon **K22** kertoo, ovatko ulkolämpötila ja aurinko samalta vuodelta kuin kulutus. Rakennushaun (https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html) vienti `oma_kulutusdata_<vuosi>.csv` liitetään sarakkeisiin A–G sellaisenaan ja sen hintasarake H Hintahistoria-välilehden vuoden sarakkeeseen, **ei** Oma kulutusdata -välilehden sarakkeeseen H. Rakennushaun vienti ei sisällä aurinkosähkön tuottoa.
+   Puuttuvat tunnit otetaan esimerkkivuodesta. Tarkistustaulukon **K22** kertoo, ovatko ulkolämpötila ja aurinko samalta vuodelta kuin kulutus. Rakennushaun (https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html) vienti `oma_kulutusdata_<vuosi>.csv` liitetään sarakkeisiin A–G sellaisenaan ja sen hintasarake H Hintahistoria-välilehden vuoden sarakkeeseen, **ei** Oma kulutusdata -välilehden sarakkeeseen H. Rakennushaun vienti ei sisällä aurinkosähkön tuottoa.
 
 Kulutussarjojen yksikkö on **kWh tunnissa**, eli jokaisen rivin tulee sisältää kyseisen tunnin energia. Todellinen nolla ja puuttuva havainto ovat eri asioita: älä täydennä tuntematonta kulutusta nollaksi ilman perustetta.
 

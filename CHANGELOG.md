@@ -49,7 +49,7 @@
 
 **Uutta**
 - Selainversio: kohdan 1 painike *Hae tila Rakennushaulla* avaa Rakennushaun (versio 0.6.0) laskurin päälle. Tulosnäkymän *Siirrä laskuriin* vie sähkön, lämmöntarpeen, ulkolämpötilan, haetut pörssihinnat sekä lämmitysjärjestelmien tehon, kattilan hyötysuhteen ja hakkeen energiatiheyden laskuriin. Laskuri listaa siirretyt tiedot ja huomauttaa, jos nykyinen lämmitys on muu kuin hake- tai biokaasukattila.
-- Erillisenä avattu Rakennushaku (https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html) siirtää tiedot painikkeella *Avaa laskurissa* (selaimen tallennustilan kautta).
+- Erillisenä avattu Rakennushaku (https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html) siirtää tiedot painikkeella *Avaa laskurissa* (selaimen tallennustilan kautta).
 - `web/rakennushaku.html` ja siirtosilta `web/rakennushaku_silta.js`; `scripts/rakenna_web.py --rakennushaku` päivittää Rakennushaun. Molemmat sivut julkaistaan GitHub Pagesiin.
 - Testit `scripts/test_rakennushaku.py`: silta kerran, koonti toistettava, viestin kentät samat molemmissa päissä.
 

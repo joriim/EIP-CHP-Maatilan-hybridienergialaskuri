@@ -92,5 +92,5 @@
 <text x="80" y="1135.78" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#542583">VERTAILU: nykyinen järjestelmä ↔ käyttäjän valitsemat hybridivaihtoehdot</text>
 <text x="80" y="1172.68" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="400" fill="#273145">Laitekoot, hinnat ja ohjaus vaihdetaan – sama tilan energiantarve säilyy vertailun perustana.</text>
 <text x="52" y="1228.04" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#5D6170">Konseptikuva: yhteydet kuvaavat mallin osakokonaisuuksia, eivät putkitusta tai kaikkia energiavirtoja.</text>
-<text x="52" y="1268.04" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#5D6170">Versio 0.9.1 · 22.10.2026 · EIP CHP / SeAMK · CC BY 4.0 · Nykyversio ei mallinna CHP-prosessia.</text>
+<text x="52" y="1268.04" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#5D6170">Versio 0.9.1 · 22.10.2026 · EIP CHP / SEAMK · CC BY 4.0 · Nykyversio ei mallinna CHP-prosessia.</text>
 </svg>

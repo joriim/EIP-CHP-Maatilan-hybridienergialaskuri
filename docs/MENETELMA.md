@@ -78,7 +78,7 @@ C33=0,01 h/h on oma herkkyysoletus, ei havaittu aktivointi. FCR-N, aFRR, mFRR ja
 
 ## Rakennushaku
 
-Oman tilan tuntiprofiilit voi tuottaa Rakennushaulla (selainversion kohta 1). Rakennushaku mallintaa valittujen rakennusten lämmön ja sähkön tunneittain ulkolämpötilan mukaan ja kalibroi tason tilan vuosi-, kuukausi- tai tuntikulutukseen. Sen menetelmät, oletukset ja lähteet on kuvattu Rakennushaun dokumentissa *Menetelmät ja lähteet* (github.com/joriim/eip-chp-rakennushaku, docs/MENETELMAT_JA_LAHTEET.md).
+Oman tilan tuntiprofiilit voi tuottaa Rakennushaulla (selainversion kohta 1). Rakennushaku mallintaa valittujen rakennusten lämmön ja sähkön tunneittain ulkolämpötilan mukaan ja kalibroi tason tilan vuosi-, kuukausi- tai tuntikulutukseen. Sen menetelmät, oletukset ja lähteet on kuvattu Rakennushaun dokumentissa *Menetelmät ja lähteet* (github.com/SeAMKedu/Rakennushaku, docs/MENETELMAT_JA_LAHTEET.md).
 
 Siirrossa laskuriin sähkösarja on muu sähkö kuin nykyinen lämmityssähkö, koska laskuri tuottaa lämmön omista lähteistään; lämmöntarve on toimitettua lämpöä. Ulkolämpötila korvaa esimerkkivuoden lämpöpumpun COP:ssa ja pakkasrajassa. Rakennushaku ei välitä aurinkosähkön tuottoa, joten se tulee esimerkkivuodesta, ellei käyttäjä lisää saman vuoden ominaistuottoa (Excel: Oma kulutusdata H; selain: CSV-sarake *Aurinkosähkö (kWh/kWp)*). Lämmitysjärjestelmien tehojen summa asetetaan päälämmityksen tehoksi. Kattilan hyötysuhde ja hakkeen energiatiheys siirretään, kun tilalla on yksi kattila tai hakekattila. Pelletti-, öljy-, kaukolämpö-, sähkö- ja lämpöpumppulämmitystä laskuri ei mallinna lähtötilanteena; niistä annetaan huomautus.
 

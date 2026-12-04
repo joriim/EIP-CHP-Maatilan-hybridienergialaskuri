@@ -1,6 +1,6 @@
 # Oman tilan rakennustiedot Rakennushaulla
 
-Tämä ohje kertoo, miten tilan omista rakennuksista ja omista sähkö-, lämpö- ja polttoainetiedoista tuotetaan 8 760 tunnin kulutusprofiili Maatilan hybridienergialaskuriin. Rakennushaku avataan selainversion kohdasta 1 (*Hae tila Rakennushaulla*) tai erikseen osoitteesta https://joriim.github.io/EIP-CHP-Maatilan-hybridienergialaskuri/rakennushaku.html.
+Tämä ohje kertoo, miten tilan omista rakennuksista ja omista sähkö-, lämpö- ja polttoainetiedoista tuotetaan 8 760 tunnin kulutusprofiili Maatilan hybridienergialaskuriin. Rakennushaku avataan selainversion kohdasta 1 (*Hae tila Rakennushaulla*) tai erikseen osoitteesta https://seamkedu.github.io/maatilan-hybridienergialaskuri/rakennushaku.html.
 
 Menetelmät, oletukset ja lähteet: Rakennushaun ohjeen *Menetelmät, oletukset ja lähteet* -osio ja [MENETELMA.md](MENETELMA.md#rakennushaku).
 
@@ -159,6 +159,6 @@ Viennin sähkösarake on **muu sähkö kuin lämmitys**. Nykyinen lämmityssähk
 
 ## Palaute
 
-Virheet ja parannusehdotukset: GitHubin [Issues](https://github.com/joriim/EIP-CHP-Maatilan-hybridienergialaskuri/issues). Älä liitä palautteeseen omaa kulutustiedostoa, kiinteistötunnusta tai muita tilan tunnistetietoja.
+Virheet ja parannusehdotukset: GitHubin [Issues](https://github.com/SeAMKedu/maatilan-hybridienergialaskuri/issues). Älä liitä palautteeseen omaa kulutustiedostoa, kiinteistötunnusta tai muita tilan tunnistetietoja.
 
 Suvi Karirinne ja Miiro Jääskeläinen, Seinäjoen ammattikorkeakoulu (SEAMK), Maatalous ja energia -tutkimusryhmä. EIP CHP Energiaälykäs eteläpohjalainen maatila -hanke, Euroopan unionin osarahoittama.
